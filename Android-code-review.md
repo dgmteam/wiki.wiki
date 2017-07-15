@@ -1,5 +1,4 @@
 Anh nghĩ bọn em nên dành thời gian để xây dựng lại code base của Android từ đầu, ngừng sử dụng code có sẵn từ các project trước, vì nó đang gặp phải một số vấn đề khá lớn. Sau đây là một số vấn đề đang gặp phải:
-------------
 
 1. Sử dụng quá nhiều base class, lưu ý việc sử dụng BaseClass là nó cần phải là những thứ rất thiết thực và các class kế thừa cần sử dụng gần như toàn bộ các methods được sử dụng bởi Base. Chứ Base không phải là nơi chưa utilitiy function.. Ví dụ như:
 - `protected void setNotificationMessage(String message)`: Cái này chỉ có thể là dạng utilitiy method.
