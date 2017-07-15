@@ -27,18 +27,22 @@ void onClick(View view) {
 ```
 
 4. Tạo ra static variable hay gì đó để có thể shorthand rất nhiều thứ, ví dụ như
-````
+```
 RetrofitInstance.getInstance().retrofit.create(ConnectUserAPI.class)...
 ```
 Có thể nào đặt 1 static global variable nào là
+
 ```
 AuthorizationApi...
 ```
+
 hoặc cùng lắm là
+
 ```
 Api.Authorization...
 Api.User...
 ```
+
 hoặc cách tốt nhất đối với ngôn ngữ lập trình OOP như Java là sử dụng Dependency Injection. Bọn em có thể nghiên cứu thư viện Dagger.
 
 5. Khi viết Utility functions, chú ý là viết Utils cho những cái gì rất generic, ví dụ như: trim cho String, hoặc removeHtmlTags cho string, gì gì đó. Chứ những thứ rất đặc biệt, thì cần phải đặt thành service riêng, ví dụ: 2 function như `getUser` , `storeUser` nên là 1 service riêng.
