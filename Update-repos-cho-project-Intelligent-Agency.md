@@ -18,3 +18,44 @@ git clone --recursive ...
 ```
 
 Khi mọi người thay đổi code trong `./src/common` thì cũng cần vào đó để commit code lên repo `iagency-common` nữa.
+
+## Update common repository
+
+*Sau khi pull request vào branch iagency-common* và được merge các đồng chí cần update lại reference trên các repo chức năng tương ứng.
+
+Để xem common hiện tại đang nối với commit nào trên `iagency-common` dùng lệnh
+```
+git submodule status
+```
+
+Để update submodule keep track với commit mới nhất dùng lệnh
+```
+git submodule update --remote
+```
+
+Hiện iagency-organization đã được thiết lập để lấy commit từ branch develop(*)
+
+Sau khi update commit thay đổi
+```
+git add src/commit
+git commit -m "update common submodule"
+git push
+```
+travis sẽ fetch submodule tương ứng khi build.
+
+
+
+---
+**NOTE**
+
+(*) Config submodule keeptrack với branch nào nằm trong file `.gitmodules`
+```
+[submodule "src/common"]
+	path = src/common
+	url = https://github.com/dgmteam/iagency-common.git
+        branch = develop
+```
+
+- Nếu không chỉ định branch, lệnh `git submodule update --remote` sẽ fetch từ master.
+- Nếu set `branch = .`, common sẽ track từ branch cùng tên với branch hiện tại trong repo cha
+
